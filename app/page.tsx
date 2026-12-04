@@ -21,7 +21,7 @@ import { homeFeaturedSlugs, principalExperiences, projects, site } from "@/lib/d
 const heroStats = [
   { value: "13+", label: "years in growth" },
   { value: "35+", label: "products & tools" },
-  { value: "+43%", label: "revenue growth" },
+  { value: "+19%", label: "revenue growth" },
   { value: "1M+", label: "organic users" },
 ];
 
@@ -34,7 +34,7 @@ const currentFacts = [
   },
   {
     label: "Currently",
-    value: "Fractional growth & engineering",
+    value: "Growth & engineering",
     note: "Open to new projects",
     icon: Sparkles,
   },
@@ -76,7 +76,7 @@ export default function HomePage() {
             <div className="pointer-events-auto max-w-[780px]">
               <div className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-bone-muted backdrop-blur">
                 <span className="h-1.5 w-1.5 rounded-full bg-acid animate-pulse-dot" />
-                Fractional growth & engineering
+                Growth & engineering
               </div>
 
               <h1 className="display mt-8 max-w-[820px] text-[clamp(2.6rem,4.9vw,5rem)] text-bone">
@@ -89,11 +89,10 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-7 max-w-xl text-[15px] leading-relaxed text-bone-muted md:text-[16px]">
-                Fractional growth and engineering partner. For 13+ years I have
-                turned ambiguous ideas into products people use: multi-agent
-                systems, vector search, acquisition loops and the infrastructure
-                underneath. Available for fractional growth and engineering
-                engagements.
+                Growth and engineering partner. For 13+ years I have turned
+                ambiguous ideas into products people use: multi-agent systems,
+                vector search, acquisition loops and the infrastructure
+                underneath. Available for growth and engineering engagements.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -117,7 +116,7 @@ export default function HomePage() {
                   {site.currentRole}
                 </span>
                 <span className="hidden h-3 w-px bg-white/10 sm:block" />
-                <span>Fractional growth & engineering</span>
+                <span>Growth & engineering</span>
                 <span className="hidden h-3 w-px bg-white/10 sm:block" />
                 <span>{site.locationShort}</span>
               </div>
@@ -248,7 +247,7 @@ export default function HomePage() {
               both. That path is why I care about the whole loop: the model, the
               interface, the acquisition channel and the number that proves it
               worked. Today I work at the intersection of growth, product and
-              AI, and take on fractional growth and engineering engagements.
+              AI, and take on growth and engineering engagements.
             </p>
             <div className="mt-8">
               <Button asChild variant="outline">

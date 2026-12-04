@@ -776,7 +776,7 @@ export const homeFeaturedSlugs = [
   "openoutreach",
   "lenos",
   "army",
-  "lenquant",
+  "waitloop",
   "libriscribe",
   "umbrella",
 ];
@@ -805,43 +805,43 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
+    company: "MongoDB",
+    role: "Vector Search & AI Consultant",
+    period: "2024 to Dec 2026",
+    location: "Remote",
+    tags: ["AI & Tech", "Enterprise", "Fintech"],
+    current: true,
+    principal: true,
+    summary:
+      "Advised enterprise marketing and financial-services clients on vector search, retrieval architecture and growth analytics.",
+    highlights: [
+      "Designed enterprise vector-search strategies for marketing analytics.",
+      "Reported a 43% performance improvement and delivered implementation guidance.",
+      "Translated commercial priorities into technical roadmaps across product, data and marketing teams.",
+      "Built reporting frameworks for acquisition, finance and growth analytics.",
+    ],
+    metrics: [{ value: "43%", label: "search performance" }],
+  },
+  {
     company: "Confidential",
-    role: "Head of Growth & Lifecycle",
+    role: "Interim Head of Growth & Lifecycle",
     period: "Jan 2026 to Nov 2026",
     location: "New York, US",
     tags: ["Growth", "Enterprise"],
-    current: true,
     summary:
       "Owned growth, lifecycle and retention for a consumer commerce brand, across acquisition, retention, loyalty, partnerships and a 120+ campaign calendar.",
     highlights: [
-      "Delivered +43% revenue, +38% repeat purchases and -22% churn in ten months, with the discount cost ratio down 17%.",
+      "Delivered +19% revenue, +38% repeat purchases and -22% churn in ten months, with the discount cost ratio down 17%.",
       "Rebuilt segmentation into 14 lifecycle and value tiers and launched 45 automated journeys; first-to-second purchase conversion rose from 34% to 52%.",
       "Reactivated 11,400 dormant customers for $1.6M incremental revenue; the loyalty and top-tier programme lifted customer LTV 29%.",
       "Led a six-person team, a $1.4M budget and 120+ localised campaigns in English, Spanish and Portuguese.",
       "Raised deliverability from 91% to 98.7%, grew the opted-in database to 68K and ran 60+ A/B tests.",
     ],
     metrics: [
-      { value: "+43%", label: "revenue" },
+      { value: "+19%", label: "revenue" },
       { value: "+38%", label: "repeat purchases" },
       { value: "98.7%", label: "deliverability" },
     ],
-  },
-  {
-    company: "MongoDB",
-    role: "Vector Search & AI Consultant",
-    period: "2024 to 2025",
-    location: "Remote",
-    tags: ["AI & Tech", "Enterprise", "Fintech"],
-    principal: true,
-    summary:
-      "Advised enterprise marketing and financial-services clients on vector search, retrieval architecture and growth analytics.",
-    highlights: [
-      "Designed enterprise vector-search strategies for marketing analytics.",
-      "Reported a 40% performance improvement and delivered implementation guidance.",
-      "Translated commercial priorities into technical roadmaps across product, data and marketing teams.",
-      "Built reporting frameworks for acquisition, finance and growth analytics.",
-    ],
-    metrics: [{ value: "40%", label: "search performance" }],
   },
   {
     company: "Lenxys",
@@ -1070,8 +1070,8 @@ export const experiences: Experience[] = [
 ];
 
 const principalOrder = [
-  "Confidential",
   "MongoDB",
+  "Confidential",
   "Santander",
   "Exio",
   "Lenxys",
@@ -1105,7 +1105,7 @@ export const industries = [
     icon: "shopping",
     description:
       "Acquisition, lifecycle and retention for B2C commerce and subscription brands: repeat purchase, loyalty, CRM and margin-aware growth.",
-    proof: "+43% revenue at a confidential consumer brand · ecommerce consulting",
+    proof: "+19% revenue at a confidential consumer brand · ecommerce consulting",
   },
   {
     name: "Fintech & Banking",
@@ -1138,11 +1138,11 @@ export const industries = [
 ];
 
 export const highlights = [
-  { value: "+43%", label: "revenue growth", note: "consumer brand, 10 months" },
+  { value: "+19%", label: "revenue growth", note: "consumer brand, 10 months" },
   { value: "1M+", label: "organic users", note: "Trademap, zero budget" },
   { value: "$20M", label: "budget owned", note: "Santander, 10 units" },
   { value: "60K", label: "users in 60 days", note: "Guru investment app" },
-  { value: "40%", label: "search performance", note: "MongoDB vector search" },
+  { value: "43%", label: "search performance", note: "MongoDB vector search" },
   { value: "$1.6M", label: "incremental revenue", note: "reactivation programme" },
   { value: "4.5K", label: "community stars", note: "Superduper developer brand" },
   { value: "35+", label: "products & tools", note: "across six industries" },
@@ -1282,8 +1282,8 @@ export const stackLayers = [
     name: "Growth",
     tagline: "Compound what works across channels and capital.",
     description:
-      "Marketing agents, trading systems and financial research run in parallel, with the growth engine and the balance sheet improving on the same loop.",
-    tools: ["LenGrowth", "LenQuant", "Waitloop", "x402 Crypto Intel"],
+      "Marketing agents, waitlist loops and forecasting run in parallel, with the growth engine and the balance sheet improving on the same loop.",
+    tools: ["LenGrowth", "Waitloop", "Forecast", "x402 Crypto Intel"],
     outcome: "More distribution, more capital efficiency, less manual overhead.",
   },
   {
@@ -1299,7 +1299,7 @@ export const stackLayers = [
 
 export const site = {
   name: "Fernando Guerra",
-  role: "Fractional growth & engineering partner",
+  role: "Growth & engineering partner",
   email: "fern2gue@gmail.com",
   phone: "+1 431 830-8938",
   whatsapp: "https://wa.me/14318308938",
@@ -1310,7 +1310,7 @@ export const site = {
   origin: "Brazil",
   currentRole: "Open to new projects",
   description:
-    "Fractional growth and engineering partner. I build, improve and iterate B2C products and the systems that make them grow.",
+    "Growth and engineering partner. I build, improve and iterate B2C products and the systems that make them grow.",
 };
 
 export const navItems = [
@@ -1322,7 +1322,7 @@ export const navItems = [
 export const marqueeItems = [
   "AI systems",
   "Growth loops",
-  "Fractional growth",
+  "Growth systems",
   "Growth engineering",
   "Vector search",
   "Agent orchestration",

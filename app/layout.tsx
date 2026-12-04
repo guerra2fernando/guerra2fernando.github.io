@@ -9,7 +9,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://guerra2fernando.github.io"),
   title: {
-    default: `${site.name} | Fractional Growth & Engineering`,
+    default: `${site.name} | Growth & Engineering`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "lifecycle marketing",
     "AI product builder",
     "AI products",
-    "fractional growth",
+    "growth systems",
     "growth engineering",
     "B2C growth",
     "ecommerce growth",
@@ -40,20 +40,20 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "/",
     siteName: site.name,
-    title: `${site.name} | Fractional Growth & Engineering`,
+    title: `${site.name} | Growth & Engineering`,
     description: site.description,
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: `${site.name}, fractional growth and engineering partner`,
+        alt: `${site.name}, growth and engineering partner`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | Fractional Growth & Engineering`,
+    title: `${site.name} | Growth & Engineering`,
     description: site.description,
     images: ["/og.png"],
   },

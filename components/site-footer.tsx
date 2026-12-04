@@ -24,9 +24,9 @@ export function SiteFooter() {
           </div>
           <div className="lg:pb-2">
             <p className="max-w-sm text-[15px] leading-relaxed text-bone-muted">
-              I partner with founders and teams as a fractional growth and
-              engineering lead on growth systems, AI products and the
-              infrastructure that connects them. Tell me what is stuck.
+              I partner with founders and teams on growth systems, AI products
+              and the infrastructure that connects them. Available for
+              fractional engagements. Tell me what is stuck.
             </p>
             <a
               href={`mailto:${site.email}`}

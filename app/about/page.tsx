@@ -43,15 +43,15 @@ const industryIcons = {
 
 const companies = [
   "MongoDB",
+  "Confidential",
   "Santander",
   "Exio",
-  "Confidential",
-  "Confidential Ecommerce",
   "Lenxys",
   "Superduper",
   "Bondai",
   "Casafy",
   "Guru",
+  "Confidential Ecommerce",
   "Trademap",
   "Banco BS2",
   "Stormsales",
@@ -63,7 +63,7 @@ const companies = [
 export const metadata = {
   title: "About",
   description:
-    "Fernando Guerra is a fractional growth and engineering partner with 13+ years across B2C growth, AI products, fintech, ecommerce, marketplaces and enterprise SaaS.",
+    "Fernando Guerra is a growth and engineering partner with 13+ years across B2C growth, AI products, fintech, ecommerce, marketplaces and enterprise SaaS.",
 };
 
 export default function AboutPage() {
@@ -81,8 +81,8 @@ export default function AboutPage() {
         }
         description={
           <>
-            I am Fernando Guerra, a fractional growth and engineering partner
-            who works across the whole path from model to market. For 13+ years
+            I am Fernando Guerra, a growth and engineering partner who works
+            across the whole path from model to market. For 13+ years
             I have shipped AI products, growth engines and revenue
             infrastructure for consumer brands, startups, banks and global
             platforms. I care about the number that proves it worked, not the
@@ -95,7 +95,7 @@ export default function AboutPage() {
             <div className="mt-5 flex flex-col divide-y divide-white/[0.07]">
               {[
                 ["Based in", "New York, US"],
-                ["Currently", "Fractional growth & engineering"],
+                ["Currently", "Open to fractional engagements"],
                 ["Focus", "Growth · Engineering · AI products"],
                 ["Working", "Open to remote"],
                 ["Languages", "PT · EN · ES · FR"],
@@ -202,12 +202,13 @@ export default function AboutPage() {
                 architecture.
               </p>
               <p>
-                Most recently I led growth, CRM and lifecycle for a consumer
-                commerce brand, owning acquisition, retention, loyalty and a 120+
-                campaign calendar. I am now open to fractional growth and
-                engineering engagements where growth and product meet. The
-                through-line is the same as it has always been: understand the
-                system, find the leverage point, build the thing that moves it.
+                In my most recent consulting engagement, I led growth, CRM and
+                lifecycle for a consumer commerce brand, owning acquisition,
+                retention, loyalty and a 120+ campaign calendar. I am now open to
+                growth and engineering engagements where growth and product
+                meet. The through-line is the same as it has always been:
+                understand the system, find the leverage point, build the thing
+                that moves it.
               </p>
 
               <div className="relative mt-10 overflow-hidden rounded-2xl border border-acid/20 bg-acid/[0.05] p-7 md:p-9">
@@ -563,8 +564,8 @@ export default function AboutPage() {
                 <span className="serif-accent text-acid">resonates.</span>
               </h2>
               <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-bone-muted">
-                I take on fractional growth and engineering engagements when the
-                work interests me, when I can be passionate about it, and when it
+                I take on growth and engineering engagements when the work
+                interests me, when I can be passionate about it, and when it
                 resonates with my being. If it is alive to you, it will be alive
                 to me.
               </p>
