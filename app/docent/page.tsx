@@ -31,7 +31,7 @@ export default function DocentPage() {
           </h1>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/[0.08] pt-5 font-mono text-[9px] uppercase tracking-[0.12em] text-bone-muted">
-            <span>Draft v0.1</span>
+            <span>Draft v0.2</span>
             <span className="h-3 w-px bg-white/10" />
             <span>December 2026</span>
             <span className="h-3 w-px bg-white/10" />

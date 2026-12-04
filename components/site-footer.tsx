@@ -1,9 +1,18 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowUp, ArrowUpRight, FileText, Github, Mail, MessageCircle } from "lucide-react";
 
 import { navItems, site } from "@/lib/data";
 
 export function SiteFooter() {
+  const pathname = usePathname();
+
+  if (pathname.startsWith("/docent")) {
+    return null;
+  }
+
   return (
     <footer className="relative overflow-hidden border-t border-white/[0.08] bg-ink-2">
       <div className="pointer-events-none absolute inset-0 dot-bg opacity-[0.18]" />

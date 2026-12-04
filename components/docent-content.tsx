@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+
 import { GrowthModel } from "@/components/growth-model";
 import { cn } from "@/lib/utils";
 
@@ -32,6 +35,7 @@ type Block =
   | { type: "numbered"; items: string[] }
   | { type: "questions"; items: string[] }
   | { type: "chips"; label: string; items: string[] }
+  | { type: "link"; label: string; href: string; description: string }
   | { type: "model" };
 
 type Section = {
@@ -382,6 +386,24 @@ function BlockView({ block }: { block: Block }) {
         </div>
       );
 
+    case "link":
+      return (
+        <Link
+          href={block.href}
+          className="group flex max-w-3xl items-center justify-between gap-5 rounded-2xl border border-acid/25 bg-acid/[0.05] p-5 transition-colors hover:border-acid/50 hover:bg-acid/[0.08]"
+        >
+          <div>
+            <div className="font-mono text-[9px] uppercase tracking-[0.16em] text-acid">
+              {block.label}
+            </div>
+            <p className="mt-2 text-[13px] leading-relaxed text-bone-muted">
+              {block.description}
+            </p>
+          </div>
+          <ArrowUpRight className="h-4 w-4 shrink-0 text-acid transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </Link>
+      );
+
     case "model":
       return <GrowthModel />;
 
@@ -441,6 +463,13 @@ export function DocentContent({ data }: { data: DocentData }) {
           </div>
         </section>
       ))}
+
+      <div className="container-page">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] py-8 font-mono text-[8px] uppercase tracking-[0.1em] text-bone-muted/50">
+          <span>Private draft · Project D</span>
+          <span>Fernando Guerra · December 2026</span>
+        </div>
+      </div>
     </div>
   );
 }
