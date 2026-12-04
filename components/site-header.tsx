@@ -102,11 +102,11 @@ export function SiteHeader() {
               target="_blank"
               rel="noreferrer"
               aria-label="WhatsApp"
-              className="hidden h-9 w-9 items-center justify-center rounded-full border border-white/10 text-bone-muted transition-colors hover:border-acid/40 hover:text-acid sm:flex"
+              className="hidden h-11 w-11 items-center justify-center rounded-full border border-white/10 text-bone-muted transition-colors hover:border-acid/40 hover:text-acid sm:flex"
             >
               <MessageCircle className="h-4 w-4" />
             </a>
-            <Button asChild size="sm" className="hidden sm:inline-flex">
+            <Button asChild size="lg" className="hidden sm:inline-flex">
               <a href={`mailto:${site.email}`}>
                 Get in touch
                 <ArrowUpRight />

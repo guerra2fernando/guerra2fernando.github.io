@@ -96,14 +96,14 @@ export default function HomePage() {
                 and engineering engagements.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Button asChild size="sm">
+              <div className="mt-8 flex flex-wrap items-stretch gap-3">
+                <Button asChild size="lg">
                   <Link href="/developments">
                     Explore developments
                     <ArrowUpRight />
                   </Link>
                 </Button>
-                <Button asChild variant="outline" size="sm">
+                <Button asChild variant="outline" size="lg">
                   <Link href="/about">
                     The story
                     <ArrowRight />

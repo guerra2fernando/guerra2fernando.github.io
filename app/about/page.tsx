@@ -1,12 +1,16 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
+  BookOpen,
   BrainCircuit,
   Building2,
   Github,
+  Globe2,
   Landmark,
   Mail,
   MessageCircle,
+  Music2,
+  PawPrint,
   ShoppingBag,
   Sparkles,
   TrendingUp,
@@ -407,6 +411,95 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="border-t border-white/[0.08] bg-ink-2/40 py-24 md:py-32">
+        <div className="container-page">
+          <Reveal>
+            <SectionHeading
+              index="05"
+              label="Off the clock"
+              title={
+                <>
+                  A normal life,{" "}
+                  <span className="serif-accent text-acid">richly lived.</span>
+                </>
+              }
+              description="The work is only one part of the story. Outside it, I travel, play music, read too much and spend time with the two dogs who run the house."
+            />
+          </Reveal>
+
+          <div className="mt-12 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+            <Reveal>
+              <div className="max-w-2xl space-y-5 text-[15px] leading-[1.85] text-bone-muted md:text-[17px]">
+                <p>
+                  I have travelled to 60 countries, mostly to meet people whose
+                  lives look nothing like mine. Different cultures are the best
+                  reminder that there is more than one way to solve a problem,
+                  build a business or live a day.
+                </p>
+                <p>
+                  At home I play piano and guitar, read far too many books, and
+                  still make time for games. Two dogs run the place: Luz and
+                  Nebula, both adopted in Brazil. They are the reason meetings
+                  sometimes have a soundtrack.
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal delay={100}>
+              <div className="grid grid-cols-2 gap-3">
+                {[
+                  {
+                    label: "Travel",
+                    value: "60 countries",
+                    note: "Different cultures, different systems.",
+                    icon: Globe2,
+                  },
+                  {
+                    label: "Music",
+                    value: "Piano & guitar",
+                    note: "A way to stop thinking in words.",
+                    icon: Music2,
+                  },
+                  {
+                    label: "Input",
+                    value: "Books & games",
+                    note: "Too many of both, happily.",
+                    icon: BookOpen,
+                  },
+                  {
+                    label: "Home",
+                    value: "Luz & Nebula",
+                    note: "Two dogs, adopted in Brazil.",
+                    icon: PawPrint,
+                  },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div
+                      key={item.label}
+                      className="group rounded-2xl border border-white/[0.08] bg-card p-5 transition-colors duration-300 hover:border-acid/25"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-bone-muted/60">
+                          {item.label}
+                        </span>
+                        <Icon className="h-3.5 w-3.5 text-bone-muted/40 transition-colors group-hover:text-acid/70" />
+                      </div>
+                      <p className="mt-5 text-[17px] font-medium leading-snug text-bone">
+                        {item.value}
+                      </p>
+                      <p className="mt-1.5 text-[12px] leading-relaxed text-bone-muted">
+                        {item.note}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       <section className="border-t border-white/[0.08] py-24 md:py-32">
         <div className="container-page grid gap-12 lg:grid-cols-3 lg:gap-16">
           <Reveal>
@@ -465,12 +558,14 @@ export default function AboutPage() {
             <div>
               <div className="eyebrow text-acid">The next chapter</div>
               <h2 className="display mt-3 max-w-2xl text-[clamp(2rem,4.5vw,3.5rem)] text-bone">
-                If the problem is hard, I am{" "}
-                <span className="serif-accent text-acid">interested.</span>
+                It is not whether the problem is hard. It is whether the project{" "}
+                <span className="serif-accent text-acid">resonates.</span>
               </h2>
               <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-bone-muted">
-                I take on fractional growth and engineering engagements with
-                founders and teams who need an operator who can also ship.
+                I take on fractional growth and engineering engagements when the
+                work interests me, when I can be passionate about it, and when it
+                resonates with my being. If it is alive to you, it will be alive
+                to me.
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">

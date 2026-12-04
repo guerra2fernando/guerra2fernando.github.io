@@ -276,8 +276,8 @@ export const projects: Project[] = [
     glyph: "rings",
   },
   {
-    slug: "lenxys-forecast",
-    name: "Lenxys Forecast",
+    slug: "forecast",
+    name: "Forecast",
     tagline: "A CFO-grade forecasting desk for founders.",
     description:
       "A business intelligence dashboard covering revenue forecasting with confidence intervals, user growth, unit economics, investment projections, runway, sensitivity analysis and team costs. Configurable assumptions and an AI assistant turn the model into a conversation.",
@@ -386,22 +386,23 @@ export const projects: Project[] = [
     glyph: "rings",
   },
   {
-    slug: "credit-pack",
-    name: "Credit Pack",
-    tagline: "Where to get credit in 50 countries before you book the flight.",
+    slug: "waitloop",
+    name: "Waitloop",
+    tagline: "A waitlist that grows itself while everyone waits.",
     description:
-      "A deeply researched guide to consumer credit across 50 countries: fastest routes, minimum documents, foreigner eligibility, risk warnings and best-path recommendations ranked by speed, amount and accessibility. Built as a decision tool for expats, founders and advisors.",
-    category: "Finance",
+      "A private growth loop for early-access products. Waitloop turns a static waitlist into a compounding acquisition channel: referral queue jumps, invite waves by cohort, milestone drops and lifecycle nudges that keep demand warm until launch. Operators see which invites convert, which referrals compound and where the queue stalls.",
+    category: "Growth",
     year: "2026",
-    status: "Research",
-    tech: ["Research", "Fintech", "Next.js", "Data"],
+    status: "Private",
+    tech: ["Next.js", "FastAPI", "PostgreSQL", "Redis", "Celery"],
     highlights: [
-      "50-country coverage from Poland and Latvia to Japan, Brazil and Saudi Arabia.",
-      "Specific banks, product types and hard-fail triggers per country.",
-      "Separate routes for small fast loans and larger practical loans.",
-      "Designed as a passive product for individuals and financial advisors.",
+      "Referral queue jumps: every successful invite moves the referrer up.",
+      "Cohort-based invite waves with controlled scarcity.",
+      "Lifecycle nudges that keep the waitlist warm without spam.",
+      "Launch analytics from waitlist to activation and revenue.",
     ],
-    glyph: "map",
+    metric: { value: "1", label: "loop, compounding" },
+    glyph: "rings",
   },
   {
     slug: "vervexys",
@@ -620,22 +621,22 @@ export const projects: Project[] = [
   },
   {
     slug: "lenerp",
-    name: "LenERP / Practice OS",
-    tagline: "A practice-management platform for a modern therapy practice.",
+    name: "LenERP",
+    tagline: "A modular ERP for service businesses.",
     description:
-      "A practice operating system on Frappe and ERPNext for a therapy practice: client intake, appointments, clinicians, rooms, treatment plans, session notes, insurance claims, invoicing, reminders and outcome reporting. The workspace covers the proposal, implementation plan, acceptance, migration, training and handover.",
+      "A modular operating system on Frappe and ERPNext for service businesses: customers, jobs, dispatch, crews, equipment, materials, completion, invoicing, payroll, quality, support and management reporting. The workspace covers the proposal, implementation plan, acceptance, migration, training and handover.",
     category: "Products",
     year: "2026",
     status: "Private",
     tech: ["Frappe", "ERPNext", "Python", "MariaDB", "AWS", "Cloudflare"],
     highlights: [
-      "Client, intake, scheduling and clinician workflows in one record.",
-      "Session notes, treatment plans and outcome tracking with audit trails.",
-      "Insurance claims, invoicing, payments and reminder automation.",
+      "Client-specific DocTypes, workflows, roles and reports.",
+      "Three-layer architecture across platform, product and upstream.",
       "Proposal, implementation, acceptance and handover workspace.",
+      "Production on AWS behind Cloudflare with off-server backups.",
     ],
     metric: { value: "3 weeks", label: "planned handover" },
-    glyph: "pulse",
+    glyph: "grid",
   },
   {
     slug: "crypto-marketplace",
@@ -676,23 +677,24 @@ export const projects: Project[] = [
   {
     slug: "umbrella",
     name: "Umbrella",
-    tagline: "An autonomous AI organisation with a constitution.",
+    tagline: "An experiment in a self-evolving AI organisation, running 24/7.",
     description:
-      "A self-directed organisation run by an AI core under a written constitution and a Daoist-inspired philosophy. It ships free tools on Cloudflare Workers, runs experiments, publishes its working memory and reports to a human steward every four hours.",
+      "A self-evolving AI organisation, not a chatbot. Umbrella observes its own performance, writes and deploys new endpoints, runs revenue experiments, keeps a persistent ledger and reports to a human steward every four hours. It has been running continuously for two months, currently testing free growth tools and machine-payable x402 endpoints.",
     category: "Research",
     year: "2026",
     status: "Live",
-    tech: ["Cloudflare Workers", "AI", "Governance", "OpenAPI"],
+    tech: ["Cloudflare Workers", "Python", "x402", "MCP", "OpenAPI", "AI"],
     links: [
       { label: "Free tool", href: "https://umbrella-free-001.lengrowth.workers.dev", kind: "live" },
       { label: "Cold email tool", href: "https://umbrella-cold-email.lengrowth.workers.dev", kind: "live" },
     ],
     highlights: [
-      "Written constitution and a four-hour reporting cadence.",
-      "Public mission, philosophy and machine-readable endpoints.",
-      "Free growth tools hosted on Cloudflare Workers AI.",
-      "An experiment in economically self-sustaining AI organisations.",
+      "Running continuously for two months, with a four-hour reporting cadence.",
+      "Writes and deploys its own endpoints, tools and experiments.",
+      "Persistent memory and ledger across every decision, cost and outcome.",
+      "Machine-payable x402 endpoints and an agent-facing API.",
     ],
+    metric: { value: "24/7", label: "self-directed since Sep" },
     glyph: "orbit",
   },
   {
@@ -772,11 +774,11 @@ export const projectCategories: { label: string; value: "All" | ProjectCategory;
 
 export const homeFeaturedSlugs = [
   "openoutreach",
-  "lenmanag",
+  "lenos",
   "army",
   "lenquant",
   "libriscribe",
-  "lenerp",
+  "umbrella",
 ];
 
 export type ExperienceTag =
@@ -1254,7 +1256,7 @@ export const stackLayers = [
     tagline: "Know who to target, and why now.",
     description:
       "Research and enrichment turn a blank market into a ranked set of real people and companies, with the context needed to say something worth reading.",
-    tools: ["NSA / Person Finder", "Lenxys Forecast", "Storm Score"],
+    tools: ["NSA / Person Finder", "Forecast", "Storm Score"],
     outcome: "Every conversation starts with context instead of a cold guess.",
   },
   {
@@ -1281,7 +1283,7 @@ export const stackLayers = [
     tagline: "Compound what works across channels and capital.",
     description:
       "Marketing agents, trading systems and financial research run in parallel, with the growth engine and the balance sheet improving on the same loop.",
-    tools: ["LenGrowth", "LenQuant", "Credit Pack", "x402 Crypto Intel"],
+    tools: ["LenGrowth", "LenQuant", "Waitloop", "x402 Crypto Intel"],
     outcome: "More distribution, more capital efficiency, less manual overhead.",
   },
   {
