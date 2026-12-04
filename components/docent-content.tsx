@@ -426,6 +426,13 @@ export function DocentContent({ data }: { data: DocentData }) {
               <span className="text-acid/60">{section.index}</span> {section.label}
             </a>
           ))}
+          <Link
+            href="/docent/forecast"
+            className="group ml-auto inline-flex items-center gap-1.5 rounded-full border border-acid/25 bg-acid/[0.05] px-3 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-acid transition-colors hover:border-acid/50 hover:bg-acid/[0.1]"
+          >
+            Forecast
+            <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </Link>
         </div>
       </div>
 
