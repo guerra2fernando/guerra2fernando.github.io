@@ -57,10 +57,10 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "openoutreach",
-    name: "OpenOutreach",
-    tagline: "A multi-channel outreach engine that finds its own leads.",
+    name: "Outreach",
+    tagline: "A multi-channel B2B outreach engine that finds its own leads.",
     description:
-      "Describe the product and the market. OpenOutreach discovers leads, learns your ideal customer profile with a Gaussian-process model, qualifies each one with an LLM, and runs multi-turn follow-ups across LinkedIn, WhatsApp and email. No contact list required. It runs in the cloud or from a desktop app on your own IP, with multi-tenant billing and channel-aware sequences.",
+      "B2B lead generation. Describe the product and the market. Outreach discovers leads, learns your ideal customer profile with a Gaussian-process model, qualifies each one with an LLM, and runs multi-turn follow-ups across LinkedIn, WhatsApp and email. No contact list required. It runs in the cloud or from a desktop app on your own IP, with multi-tenant billing and channel-aware sequences.",
     category: "AI & Agents",
     year: "2025 to now",
     status: "Live",
@@ -295,24 +295,6 @@ export const projects: Project[] = [
     glyph: "chart",
   },
   {
-    slug: "nsa",
-    name: "NSA / Person Finder",
-    tagline: "A name in. A relationship map out.",
-    description:
-      "A public-source intelligence and enrichment system that takes a name, email or social link and systematically collects data from search, LinkedIn, Instagram, Facebook and public records. Gemini summarises, disambiguates identities and maps relationships.",
-    category: "AI & Agents",
-    year: "2025",
-    status: "Private",
-    tech: ["Python", "Gemini", "MongoDB", "Scrapy", "OSINT"],
-    highlights: [
-      "Multi-source collection with identity resolution and disambiguation.",
-      "LLM analysis for summaries, sentiment and relationship mapping.",
-      "Normalised person records with indexed MongoDB storage.",
-      "Designed as an enrichment layer for outreach and research workflows.",
-    ],
-    glyph: "network",
-  },
-  {
     slug: "crm",
     name: "LenERP CRM",
     tagline: "A CRM built for AI-assisted sales teams.",
@@ -363,7 +345,7 @@ export const projects: Project[] = [
       "Configurable scripts and outbound calling campaigns.",
       "Amazon Connect telephony with Bedrock-generated voice.",
       "Call tracking and performance dashboards.",
-      "Designed as the final step of the OpenOutreach funnel.",
+      "Designed as the final step of the Outreach funnel.",
     ],
     glyph: "wave",
   },
@@ -403,6 +385,25 @@ export const projects: Project[] = [
     ],
     metric: { value: "1", label: "loop, compounding" },
     glyph: "rings",
+  },
+  {
+    slug: "signalboard",
+    name: "Signalboard",
+    tagline: "Every integration in one board. Only the signal in your inbox.",
+    description:
+      "A private analytics workspace that connects GA4, Meta Ads, Google Ads and the rest of the stack, builds live dashboards without a BI team, and uses an AI analyst to report what changed, what is anomalous and what deserves attention. Instead of another dashboard nobody opens, Signalboard sends a short, plain-language readout to the people who need it.",
+    category: "Growth",
+    year: "2026",
+    status: "Private",
+    tech: ["Next.js", "FastAPI", "GA4", "Meta Ads", "Google Ads", "LLM"],
+    highlights: [
+      "Connects GA4, Meta Ads, Google Ads and the rest of the stack in one workspace.",
+      "Builds live dashboards without a BI team.",
+      "An AI analyst reports what changed, what is anomalous and what deserves attention.",
+      "Sends a short readout to Slack or email instead of another dashboard nobody opens.",
+    ],
+    metric: { value: "1", label: "readout that gets read" },
+    glyph: "bars",
   },
   {
     slug: "vervexys",
@@ -775,10 +776,11 @@ export const projectCategories: { label: string; value: "All" | ProjectCategory;
 export const homeFeaturedSlugs = [
   "openoutreach",
   "lenos",
-  "army",
+  "forecast",
   "waitloop",
   "libriscribe",
   "umbrella",
+  "signalboard",
 ];
 
 export type ExperienceTag =
@@ -1256,7 +1258,7 @@ export const stackLayers = [
     tagline: "Know who to target, and why now.",
     description:
       "Research and enrichment turn a blank market into a ranked set of real people and companies, with the context needed to say something worth reading.",
-    tools: ["NSA / Person Finder", "Forecast", "Storm Score"],
+    tools: ["Forecast", "Storm Score"],
     outcome: "Every conversation starts with context instead of a cold guess.",
   },
   {
@@ -1265,7 +1267,7 @@ export const stackLayers = [
     tagline: "Reach the right people with something worth opening.",
     description:
       "Lead discovery, personalised site previews and AI voice follow-up run as one sequence, so the first touch and the fifth touch feel like the same conversation.",
-    tools: ["OpenOutreach", "LenManag / Website Fabric", "LenCall", "LeadForge"],
+    tools: ["Outreach", "LenManag / Website Fabric", "LenCall", "LeadForge"],
     outcome: "A full outbound motion, from first signal to booked call.",
   },
   {
@@ -1283,7 +1285,7 @@ export const stackLayers = [
     tagline: "Compound what works across channels and capital.",
     description:
       "Marketing agents, waitlist loops and forecasting run in parallel, with the growth engine and the balance sheet improving on the same loop.",
-    tools: ["LenGrowth", "Waitloop", "Forecast", "x402 Crypto Intel"],
+    tools: ["LenGrowth", "Waitloop", "Signalboard", "Forecast", "x402 Crypto Intel"],
     outcome: "More distribution, more capital efficiency, less manual overhead.",
   },
   {
@@ -1291,8 +1293,8 @@ export const stackLayers = [
     name: "Operations",
     tagline: "Run the whole machine with agents in the loop.",
     description:
-      "An orchestrator, a desktop assistant and a shared workspace keep the system running: routing work, remembering context and reporting what changed.",
-    tools: ["Army / ArmLenQuant", "Evvaa", "LenOS", "Umbrella"],
+      "A desktop assistant and a shared workspace keep the system running: routing work, remembering context and reporting what changed.",
+    tools: ["Evvaa", "LenOS", "Umbrella"],
     outcome: "A portfolio that operates like a small company, not a folder of demos.",
   },
 ];

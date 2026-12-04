@@ -8,7 +8,7 @@ import {
   Sparkles,
 } from "lucide-react";
 
-import { FeaturedProjectCard, FeaturedWideCard } from "@/components/featured-projects";
+import { FeaturedProjectCard } from "@/components/featured-projects";
 import { HeroScene } from "@/components/hero-scene";
 import { Marquee } from "@/components/marquee";
 import { Reveal } from "@/components/reveal";
@@ -41,7 +41,7 @@ const currentFacts = [
   {
     label: "Building",
     value: "AI agents & growth systems",
-    note: "Army · OpenOutreach · LenOS",
+    note: "Forecast · Outreach · LenOS",
     icon: Braces,
   },
   {
@@ -59,7 +59,7 @@ export default function HomePage() {
 
   const firstRow = featured.slice(0, 2);
   const secondRow = featured.slice(2, 5);
-  const wide = featured[5];
+  const thirdRow = featured.slice(5, 7);
 
   return (
     <>
@@ -199,11 +199,20 @@ export default function HomePage() {
             </Reveal>
           ))}
 
-          {wide ? (
-            <Reveal delay={120} className="md:col-span-12">
-              <FeaturedWideCard project={wide} />
+          {thirdRow.map((project, index) => (
+            <Reveal
+              key={project.slug}
+              delay={index * 80}
+              className="md:col-span-6"
+            >
+              <FeaturedProjectCard
+                project={project}
+                index={String(index + 6).padStart(2, "0")}
+                large
+                className="h-full min-h-[420px]"
+              />
             </Reveal>
-          ) : null}
+          ))}
         </div>
       </section>
 

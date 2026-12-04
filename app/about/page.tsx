@@ -194,8 +194,8 @@ export default function AboutPage() {
               <p>
                 Since then I have been building AI-native products: Lenxys, a
                 live emotionally intelligent assistant; Army, a self-evolving
-                agent orchestrator; OpenOutreach, a multi-channel outreach
-                engine; LenManag, an AI website fabric; Xtrac, call intelligence
+                agent orchestrator; Outreach, a multi-channel B2B engine;
+                LenManag, an AI website fabric; Xtrac, call intelligence
                 for entire support floors; and LenOS, a workspace where humans and
                 agents share the same rooms. My last named experience was at
                 MongoDB, advising enterprise teams on vector search and retrieval
