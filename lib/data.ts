@@ -694,7 +694,7 @@ export const projects: Project[] = [
       "Persistent memory and ledger across every decision, cost and outcome.",
       "Machine-payable x402 endpoints and an agent-facing API.",
     ],
-    metric: { value: "24/7", label: "self-directed since Sep" },
+    metric: { value: "24/7", label: "for two months" },
     glyph: "orbit",
   },
   {
