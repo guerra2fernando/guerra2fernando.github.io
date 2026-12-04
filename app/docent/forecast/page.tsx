@@ -40,7 +40,7 @@ export default function DocentForecastPage() {
 
           <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-bone-muted md:text-base">
             5,000 paying is the base case, not a promise. This is the model behind the
-            Growth Room: price, churn, CAC, LTV, payback, runway.
+            Growth Room: price, churn, media spend, LTV, payback, runway.
           </p>
         </div>
       </section>

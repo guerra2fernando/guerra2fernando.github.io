@@ -27,7 +27,7 @@ type Scenario = {
   churn: number;
   conversion: number;
   visitorConversion: number;
-  cac: number;
+  mediaSpend: number;
   paidShare: number;
   monthlyBurn: number;
   startingCash: number;
@@ -41,7 +41,7 @@ const SCENARIOS: Scenario[] = [
     churn: 6,
     conversion: 15,
     visitorConversion: 25,
-    cac: 50,
+    mediaSpend: 50,
     paidShare: 0,
     monthlyBurn: 40000,
     startingCash: 500000,
@@ -53,7 +53,7 @@ const SCENARIOS: Scenario[] = [
     churn: 6,
     conversion: 20,
     visitorConversion: 25,
-    cac: 60,
+    mediaSpend: 60,
     paidShare: 30,
     monthlyBurn: 60000,
     startingCash: 500000,
@@ -65,7 +65,7 @@ const SCENARIOS: Scenario[] = [
     churn: 8,
     conversion: 6,
     visitorConversion: 30,
-    cac: 20,
+    mediaSpend: 20,
     paidShare: 10,
     monthlyBurn: 50000,
     startingCash: 500000,
@@ -77,7 +77,7 @@ const SCENARIOS: Scenario[] = [
     churn: 5,
     conversion: 15,
     visitorConversion: 35,
-    cac: 0,
+    mediaSpend: 0,
     paidShare: 0,
     monthlyBurn: 40000,
     startingCash: 500000,
@@ -264,7 +264,7 @@ export function DocentForecast() {
   const [churn, setChurn] = useState(6);
   const [conversion, setConversion] = useState(15);
   const [visitorConversion, setVisitorConversion] = useState(25);
-  const [cac, setCac] = useState(50);
+  const [mediaSpend, setMediaSpend] = useState(50);
   const [paidShare, setPaidShare] = useState(0);
   const [monthlyBurn, setMonthlyBurn] = useState(40000);
   const [startingCash, setStartingCash] = useState(500000);
@@ -297,7 +297,7 @@ export function DocentForecast() {
       cumPaid += adds;
 
       const revenue = stock * price;
-      const spend = adds * paidMix * cac;
+      const spend = adds * paidMix * mediaSpend;
       const burn = monthlyBurn + spend - revenue;
       currentCash -= burn;
 
@@ -317,8 +317,8 @@ export function DocentForecast() {
     }
 
     const ltv = (price * GROSS_MARGIN) / churnRate;
-    const payback = cac > 0 ? cac / (price * GROSS_MARGIN) : 0;
-    const ltvCac = cac > 0 ? ltv / cac : Number.POSITIVE_INFINITY;
+    const payback = mediaSpend > 0 ? mediaSpend / (price * GROSS_MARGIN) : 0;
+    const ltvSpend = mediaSpend > 0 ? ltv / mediaSpend : Number.POSITIVE_INFINITY;
     const mrr24 = paying[MONTHS - 1] * price;
     const arr24 = mrr24 * 12;
     const cumulativeMedia = media.reduce((total, value) => total + value, 0);
@@ -352,7 +352,7 @@ export function DocentForecast() {
       netBurn,
       ltv,
       payback,
-      ltvCac,
+      ltvSpend,
       mrr24,
       arr24,
       cumulativePaid: cumulativePaid[MONTHS - 1],
@@ -365,14 +365,14 @@ export function DocentForecast() {
       breakEvenMonth,
       runwayMonth,
     };
-  }, [price, churn, conversion, visitorConversion, cac, paidShare, monthlyBurn, startingCash]);
+  }, [price, churn, conversion, visitorConversion, mediaSpend, paidShare, monthlyBurn, startingCash]);
 
   function applyScenario(scenario: Scenario) {
     setPrice(scenario.price);
     setChurn(scenario.churn);
     setConversion(scenario.conversion);
     setVisitorConversion(scenario.visitorConversion);
-    setCac(scenario.cac);
+    setMediaSpend(scenario.mediaSpend);
     setPaidShare(scenario.paidShare);
     setMonthlyBurn(scenario.monthlyBurn);
     setStartingCash(scenario.startingCash);
@@ -404,9 +404,9 @@ export function DocentForecast() {
             The base case, <span className="serif-accent text-acid">with the levers exposed.</span>
           </h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-bone-muted">
-            5,000 paying is the base case, not a promise. Move price, churn, CAC, and
-            the mix. The model shows what has to be true, what it costs, and how long
-            the cash lasts.
+            5,000 paying is the base case, not a promise. Move price, churn, media
+            spend, and the mix. The model shows what has to be true, what it costs,
+            and how long the cash lasts.
           </p>
         </div>
 
@@ -441,11 +441,11 @@ export function DocentForecast() {
           note={`${formatMoney(model.arr24)} ARR`}
         />
         <Kpi
-          label="LTV / CAC"
+          label="LTV / media spend"
           value={
-            model.ltvCac === Number.POSITIVE_INFINITY
+            model.ltvSpend === Number.POSITIVE_INFINITY
               ? "—"
-              : `${model.ltvCac.toFixed(1)}x`
+              : `${model.ltvSpend.toFixed(1)}x`
           }
           note={`Payback ${model.payback.toFixed(1)} months`}
         />
@@ -514,14 +514,15 @@ export function DocentForecast() {
               }}
             />
             <Slider
-              label="Blended CAC"
-              value={cac}
+              label="Media spend / new paying"
+              value={mediaSpend}
               min={0}
-              max={150}
+              max={100}
               step={5}
               prefix="$"
+              hint="Per new paying user, not a monthly budget"
               onChange={(value) => {
-                setCac(value);
+                setMediaSpend(value);
                 touch();
               }}
             />
@@ -750,21 +751,21 @@ export function DocentForecast() {
           <div className="mt-4 grid grid-cols-2 gap-3">
             <KpiSmall label="LTV" value={formatMoney(model.ltv)} />
             <KpiSmall
-              label="CAC payback"
+              label="Media payback"
               value={model.payback > 0 ? `${model.payback.toFixed(1)} months` : "—"}
             />
             <KpiSmall
-              label="LTV / CAC"
+              label="LTV / media spend"
               value={
-                model.ltvCac === Number.POSITIVE_INFINITY
+                model.ltvSpend === Number.POSITIVE_INFINITY
                   ? "—"
-                  : `${model.ltvCac.toFixed(1)}x`
+                  : `${model.ltvSpend.toFixed(1)}x`
               }
             />
             <KpiSmall label="Gross margin" value="80%" />
           </div>
           <p className="mt-4 text-[12px] leading-relaxed text-bone-muted">
-            LTV = price × gross margin ÷ churn. Payback = CAC ÷ (price × gross margin).
+            LTV = price × gross margin ÷ churn. Payback = media spend ÷ (price × gross margin).
           </p>
         </div>
       </div>

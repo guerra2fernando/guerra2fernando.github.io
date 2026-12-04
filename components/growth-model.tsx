@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 const TARGET = 5000;
 const MONTHS = 24;
-const CAC = 50;
+const MEDIA_SPEND = 50;
 
 function solvePeak(churnRate: number) {
   let lo = 0;
@@ -110,7 +110,7 @@ export function GrowthModel() {
 
     const signups = peak / paidRate;
     const visitors = signups / visitorRate;
-    const media = cumulative * CAC;
+    const media = cumulative * MEDIA_SPEND;
 
     const shape =
       visitors > 60000
@@ -198,7 +198,7 @@ export function GrowthModel() {
           <Output
             className="col-span-2"
             value={`~${formatMoney(model.media)}`}
-            label="Media cost to buy it, at $50 blended CAC"
+            label="Media cost to buy it, at $50 per paying user"
           />
         </div>
       </div>
