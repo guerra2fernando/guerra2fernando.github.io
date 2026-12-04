@@ -97,13 +97,13 @@ export default function HomePage() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Button asChild size="lg">
+                <Button asChild size="sm">
                   <Link href="/developments">
                     Explore developments
                     <ArrowUpRight />
                   </Link>
                 </Button>
-                <Button asChild variant="outline" size="lg">
+                <Button asChild variant="outline" size="sm">
                   <Link href="/about">
                     The story
                     <ArrowRight />
