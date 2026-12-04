@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  ArrowDownToLine,
   ArrowUpRight,
   BookOpen,
   BrainCircuit,
@@ -193,7 +194,7 @@ export default function AboutPage() {
               <p>
                 Since then I have been building AI-native products: Lenxys, a
                 live emotionally intelligent assistant; Army, a self-evolving
-                agent orchestrator; OpenOutreach, a Bayesian LinkedIn growth
+                agent orchestrator; OpenOutreach, a multi-channel outreach
                 engine; LenManag, an AI website fabric; Xtrac, call intelligence
                 for entire support floors; and LenOS, a workspace where humans and
                 agents share the same rooms. My last named experience was at
@@ -580,6 +581,12 @@ export default function AboutPage() {
                   See the work
                   <ArrowUpRight />
                 </Link>
+              </Button>
+              <Button asChild variant="outline">
+                <a href="/cv/fernando-guerra-growth.pdf" download>
+                  Download CV
+                  <ArrowDownToLine />
+                </a>
               </Button>
             </div>
           </div>

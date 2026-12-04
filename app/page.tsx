@@ -92,11 +92,11 @@ export default function HomePage() {
                 Fractional growth and engineering partner. For 13+ years I have
                 turned ambiguous ideas into products people use: multi-agent
                 systems, vector search, acquisition loops and the infrastructure
-                underneath. Founder of Lenxys. Available for fractional growth
-                and engineering engagements.
+                underneath. Available for fractional growth and engineering
+                engagements.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-stretch gap-3">
+              <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Button asChild size="lg">
                   <Link href="/developments">
                     Explore developments

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowDownToLine, ArrowUpRight } from "lucide-react";
 
 import { DevelopmentsExplorer } from "@/components/developments-explorer";
 import { PageHero } from "@/components/page-hero";
@@ -60,6 +60,12 @@ export default function DevelopmentsPage() {
               Past experience
               <ArrowDown />
             </Link>
+          </Button>
+          <Button asChild variant="outline" size="sm">
+            <a href="/cv/fernando-guerra-growth.pdf" download>
+              Download CV
+              <ArrowDownToLine />
+            </a>
           </Button>
           <Button asChild variant="ghost" size="sm">
             <a href={site.github} target="_blank" rel="noreferrer">

@@ -58,24 +58,24 @@ export const projects: Project[] = [
   {
     slug: "openoutreach",
     name: "OpenOutreach",
-    tagline: "The LinkedIn growth engine that finds its own leads.",
+    tagline: "A multi-channel outreach engine that finds its own leads.",
     description:
-      "Describe the product and the market. OpenOutreach discovers LinkedIn profiles, learns your ideal customer profile with a Gaussian-process model, qualifies each lead with an LLM, and runs multi-turn follow-ups. No contact list required. It ships with a desktop daemon, multi-tenant billing and a stealth browser layer that runs from your own IP.",
+      "Describe the product and the market. OpenOutreach discovers leads, learns your ideal customer profile with a Gaussian-process model, qualifies each one with an LLM, and runs multi-turn follow-ups across LinkedIn, WhatsApp and email. No contact list required. It runs in the cloud or from a desktop app on your own IP, with multi-tenant billing and channel-aware sequences.",
     category: "AI & Agents",
     year: "2025 to now",
     status: "Live",
-    tech: ["FastAPI", "Next.js", "MongoDB", "Playwright", "scikit-learn", "AWS"],
+    tech: ["FastAPI", "Next.js", "MongoDB", "Playwright", "scikit-learn", "WhatsApp", "SMTP/IMAP", "AWS"],
     links: [
       { label: "Repository", href: "https://github.com/Lengrowth/outbound", kind: "repo" },
       { label: "LenGrowth", href: "https://lengrowth.com", kind: "live" },
     ],
     highlights: [
+      "One campaign across LinkedIn, WhatsApp and email, with channel-aware sequences and reply detection.",
       "Bayesian active learning (GPR + BALD) improves lead selection with every label.",
-      "A desktop daemon runs on a residential IP, avoiding LinkedIn's cloud-provider blocks.",
-      "Full Stripe stack with plans, a 3-day trial, a lifetime deal and a cloud execution add-on.",
-      "Multi-tenant FastAPI + Next.js product with live analytics and VNC CAPTCHA handling.",
+      "Cloud execution or a desktop app on a residential IP, with the same task queue and receipts.",
+      "Full Stripe stack with plans, a 3-day trial, a lifetime deal and cloud seats.",
     ],
-    metric: { value: "0", label: "contact lists needed" },
+    metric: { value: "3", label: "channels, one engine" },
     glyph: "network",
   },
   {

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUp, ArrowUpRight, Github, Mail, MessageCircle } from "lucide-react";
+import { ArrowUp, ArrowUpRight, FileText, Github, Mail, MessageCircle } from "lucide-react";
 
 import { navItems, site } from "@/lib/data";
 
@@ -99,6 +99,13 @@ export function SiteFooter() {
                 className="flex items-center gap-2 text-[13px] text-bone-muted transition-colors hover:text-acid"
               >
                 <Mail className="h-3.5 w-3.5" /> Email
+              </a>
+              <a
+                href="/cv/fernando-guerra-growth.pdf"
+                download
+                className="flex items-center gap-2 text-[13px] text-bone-muted transition-colors hover:text-acid"
+              >
+                <FileText className="h-3.5 w-3.5" /> Download CV
               </a>
             </div>
             <div className="flex flex-col gap-3">
