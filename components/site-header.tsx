@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { navItems, site } from "@/lib/data";
@@ -57,7 +57,7 @@ export function SiteHeader() {
                 {site.name}
               </span>
               <span className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-bone-muted">
-                Growth / AI
+                Growth / Engineering
               </span>
             </span>
           </Link>
@@ -97,6 +97,15 @@ export function SiteHeader() {
               <span className="h-1.5 w-1.5 rounded-full bg-acid animate-pulse-dot" />
               {site.locationShort}
             </span>
+            <a
+              href={site.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp"
+              className="hidden h-9 w-9 items-center justify-center rounded-full border border-white/10 text-bone-muted transition-colors hover:border-acid/40 hover:text-acid sm:flex"
+            >
+              <MessageCircle className="h-4 w-4" />
+            </a>
             <Button asChild size="sm" className="hidden sm:inline-flex">
               <a href={`mailto:${site.email}`}>
                 Get in touch
@@ -154,14 +163,14 @@ export function SiteHeader() {
           >
             {site.email}
           </a>
-          <div className="flex gap-5 font-mono text-[10px] uppercase tracking-[0.14em] text-bone-muted">
+          <div className="flex flex-wrap gap-5 font-mono text-[10px] uppercase tracking-[0.14em] text-bone-muted">
             <a href={site.github} target="_blank" rel="noreferrer" className="hover:text-bone">
               GitHub
             </a>
-            <a href={site.linkedin} target="_blank" rel="noreferrer" className="hover:text-bone">
-              LinkedIn
+            <a href={site.whatsapp} target="_blank" rel="noreferrer" className="hover:text-bone">
+              WhatsApp
             </a>
-            <span>{site.locationNote}</span>
+            <span>{site.locationShort}</span>
           </div>
         </div>
       </div>

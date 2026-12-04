@@ -620,22 +620,22 @@ export const projects: Project[] = [
   },
   {
     slug: "lenerp",
-    name: "LenERP",
-    tagline: "A field-service ERP built for a drilling operation.",
+    name: "LenERP / Practice OS",
+    tagline: "A practice-management platform for a modern therapy practice.",
     description:
-      "A field-service operating system on Frappe and ERPNext for a drilling company: wells, drilling jobs, dispatch, crews, equipment, materials, completion, invoicing, payroll, quality, support and management reporting. The workspace covers the proposal, implementation plan, acceptance, migration, training and handover.",
+      "A practice operating system on Frappe and ERPNext for a therapy practice: client intake, appointments, clinicians, rooms, treatment plans, session notes, insurance claims, invoicing, reminders and outcome reporting. The workspace covers the proposal, implementation plan, acceptance, migration, training and handover.",
     category: "Products",
     year: "2026",
     status: "Private",
     tech: ["Frappe", "ERPNext", "Python", "MariaDB", "AWS", "Cloudflare"],
     highlights: [
-      "Client-specific DocTypes, workflows, roles and reports.",
-      "Three-layer architecture across platform, product and upstream.",
+      "Client, intake, scheduling and clinician workflows in one record.",
+      "Session notes, treatment plans and outcome tracking with audit trails.",
+      "Insurance claims, invoicing, payments and reminder automation.",
       "Proposal, implementation, acceptance and handover workspace.",
-      "Production on AWS behind Cloudflare with off-server backups.",
     ],
     metric: { value: "3 weeks", label: "planned handover" },
-    glyph: "grid",
+    glyph: "pulse",
   },
   {
     slug: "crypto-marketplace",
@@ -776,11 +776,11 @@ export const homeFeaturedSlugs = [
   "army",
   "lenquant",
   "libriscribe",
-  "orrery",
+  "lenerp",
 ];
 
 export type ExperienceTag =
-  | "iGaming"
+  | "Ecommerce"
   | "AI & Tech"
   | "Fintech"
   | "Growth"
@@ -797,29 +797,49 @@ export type Experience = {
   highlights: string[];
   metrics?: { value: string; label: string }[];
   current?: boolean;
+  principal?: boolean;
+  exit?: boolean;
 };
 
 export const experiences: Experience[] = [
   {
-    company: "Confidential iGaming Operator",
-    role: "Head of Growth & CRM",
+    company: "Confidential",
+    role: "Head of Growth & Lifecycle",
     period: "Jan 2026 to Nov 2026",
-    location: "Tbilisi, Georgia",
-    tags: ["iGaming", "Growth"],
+    location: "New York, US",
+    tags: ["Growth", "Enterprise"],
+    current: true,
     summary:
-      "Owned growth, CRM and lifecycle marketing for a sportsbook and casino brand, across acquisition, retention, VIP, affiliates and a 120+ campaign calendar.",
+      "Owned growth, lifecycle and retention for a consumer commerce brand, across acquisition, retention, loyalty, partnerships and a 120+ campaign calendar.",
     highlights: [
-      "Delivered +43% NGR, +38% active players and -22% churn in ten months, with the bonus cost ratio down 17%.",
-      "Rebuilt segmentation into 14 lifecycle and value tiers and launched 45 automated journeys; FTD-to-second-deposit conversion rose from 34% to 52%.",
-      "Reactivated 11,400 dormant players for €1.6M incremental NGR; the VIP and loyalty programme lifted VIP LTV 29%.",
-      "Led a six-person team, a €1.4M budget and 120+ localised campaigns in Georgian, English and Russian.",
+      "Delivered +43% revenue, +38% repeat purchases and -22% churn in ten months, with the discount cost ratio down 17%.",
+      "Rebuilt segmentation into 14 lifecycle and value tiers and launched 45 automated journeys; first-to-second purchase conversion rose from 34% to 52%.",
+      "Reactivated 11,400 dormant customers for $1.6M incremental revenue; the loyalty and top-tier programme lifted customer LTV 29%.",
+      "Led a six-person team, a $1.4M budget and 120+ localised campaigns in English, Spanish and Portuguese.",
       "Raised deliverability from 91% to 98.7%, grew the opted-in database to 68K and ran 60+ A/B tests.",
     ],
     metrics: [
-      { value: "+43%", label: "NGR" },
-      { value: "+38%", label: "active players" },
+      { value: "+43%", label: "revenue" },
+      { value: "+38%", label: "repeat purchases" },
       { value: "98.7%", label: "deliverability" },
     ],
+  },
+  {
+    company: "MongoDB",
+    role: "Vector Search & AI Consultant",
+    period: "2024 to 2025",
+    location: "Remote",
+    tags: ["AI & Tech", "Enterprise", "Fintech"],
+    principal: true,
+    summary:
+      "Advised enterprise marketing and financial-services clients on vector search, retrieval architecture and growth analytics.",
+    highlights: [
+      "Designed enterprise vector-search strategies for marketing analytics.",
+      "Reported a 40% performance improvement and delivered implementation guidance.",
+      "Translated commercial priorities into technical roadmaps across product, data and marketing teams.",
+      "Built reporting frameworks for acquisition, finance and growth analytics.",
+    ],
+    metrics: [{ value: "40%", label: "search performance" }],
   },
   {
     company: "Lenxys",
@@ -835,22 +855,6 @@ export const experiences: Experience[] = [
       "Explored retrieval, voice and multimodal interaction as product primitives.",
       "Turned the architecture into a working multi-service platform.",
     ],
-  },
-  {
-    company: "MongoDB",
-    role: "Vector Search Consultant, Retrieval Optimization",
-    period: "2024 to 2025",
-    location: "Remote",
-    tags: ["AI & Tech", "Enterprise", "Fintech", "iGaming"],
-    summary:
-      "Advised enterprise marketing and financial-services clients on vector search, retrieval architecture and growth analytics.",
-    highlights: [
-      "Designed enterprise vector-search strategies for marketing analytics.",
-      "Reported a 40% performance improvement and delivered implementation guidance.",
-      "Translated commercial priorities into technical roadmaps across product, data and marketing teams.",
-      "Built reporting frameworks for acquisition, finance and growth analytics.",
-    ],
-    metrics: [{ value: "40%", label: "search performance" }],
   },
   {
     company: "Superduper",
@@ -905,6 +909,8 @@ export const experiences: Experience[] = [
     period: "2020 to 2022",
     location: "Brazil",
     tags: ["AI & Tech", "Growth"],
+    principal: true,
+    exit: true,
     summary:
       "Co-founded an AI-focused growth platform and led product direction, enterprise SaaS positioning and go-to-market through a successful exit.",
     highlights: [
@@ -913,6 +919,7 @@ export const experiences: Experience[] = [
       "Led go-to-market and commercial partnerships.",
       "Completed a successful exit.",
     ],
+    metrics: [{ value: "Exit", label: "successful exit" }],
   },
   {
     company: "Guru",
@@ -931,17 +938,17 @@ export const experiences: Experience[] = [
     metrics: [{ value: "60K", label: "users in 60 days" }],
   },
   {
-    company: "Confidential Crypto Casino",
+    company: "Confidential Ecommerce",
     role: "Marketing & Growth Consultant",
     period: "2018 to 2022",
     location: "Global / Remote",
-    tags: ["iGaming", "Growth"],
+    tags: ["Ecommerce", "Growth"],
     summary:
-      "Consulted on marketing and growth for a global crypto casino and sportsbook across paid, affiliate, SEO, content and social channels.",
+      "Consulted on marketing and growth for a global ecommerce brand across paid, affiliate, SEO, content and social channels.",
     highlights: [
-      "Designed lifecycle and CRM programmes for deposit frequency and LTV.",
+      "Designed lifecycle and CRM programmes for repeat purchase and LTV.",
       "Supported multi-market expansion and localisation across 12+ markets.",
-      "Built reporting and experimentation frameworks linking spend to FTDs, NGR and retention.",
+      "Built reporting and experimentation frameworks linking spend to orders, revenue and retention.",
       "Coordinated campaigns with affiliates, media partners and product teams.",
     ],
   },
@@ -967,6 +974,7 @@ export const experiences: Experience[] = [
     period: "2018 to 2019",
     location: "Brazil",
     tags: ["Fintech", "Enterprise", "Growth"],
+    principal: true,
     summary:
       "Owned a $20M multi-brand marketing budget across ten business units, with a 20-person team and 80+ agency partners.",
     highlights: [
@@ -1059,9 +1067,22 @@ export const experiences: Experience[] = [
   },
 ];
 
+const principalOrder = [
+  "Confidential",
+  "MongoDB",
+  "Santander",
+  "Exio",
+  "Lenxys",
+  "Superduper",
+];
+
+export const principalExperiences = principalOrder
+  .map((company) => experiences.find((experience) => experience.company === company))
+  .filter((experience): experience is Experience => Boolean(experience));
+
 export const experienceTags: { label: string; value: "All" | ExperienceTag }[] = [
   { label: "All", value: "All" },
-  { label: "iGaming", value: "iGaming" },
+  { label: "Ecommerce", value: "Ecommerce" },
   { label: "AI & Tech", value: "AI & Tech" },
   { label: "Fintech", value: "Fintech" },
   { label: "Growth", value: "Growth" },
@@ -1078,11 +1099,11 @@ export const industries = [
     proof: "Lenxys · Army · LibriScribe · LenOS",
   },
   {
-    name: "iGaming & Sportsbook",
-    icon: "dice",
+    name: "Consumer & Ecommerce",
+    icon: "shopping",
     description:
-      "Acquisition, CRM, lifecycle and retention at operator scale: sportsbook, casino, VIP, affiliates and responsible gaming.",
-    proof: "+43% NGR at a confidential iGaming operator · crypto casino consulting",
+      "Acquisition, lifecycle and retention for B2C commerce and subscription brands: repeat purchase, loyalty, CRM and margin-aware growth.",
+    proof: "+43% revenue at a confidential consumer brand · ecommerce consulting",
   },
   {
     name: "Fintech & Banking",
@@ -1106,21 +1127,21 @@ export const industries = [
     proof: "MongoDB · IBM LATAM · $20M programme",
   },
   {
-    name: "Creative & Games",
+    name: "Creative & Interactive",
     icon: "sparkles",
     description:
-      "Design, narrative and interactive systems, from loyalty experiences to card-game bibles and playable instruments.",
+      "Design, narrative and interactive systems, from loyalty experiences to visual worlds and playable instruments.",
     proof: "Aetheris · Orrery · Collinson · webcomic",
   },
 ];
 
 export const highlights = [
-  { value: "+43%", label: "NGR growth", note: "iGaming operator, 10 months" },
+  { value: "+43%", label: "revenue growth", note: "consumer brand, 10 months" },
   { value: "1M+", label: "organic users", note: "Trademap, zero budget" },
   { value: "$20M", label: "budget owned", note: "Santander, 10 units" },
   { value: "60K", label: "users in 60 days", note: "Guru investment app" },
   { value: "40%", label: "search performance", note: "MongoDB vector search" },
-  { value: "€1.6M", label: "incremental NGR", note: "reactivation programme" },
+  { value: "$1.6M", label: "incremental revenue", note: "reactivation programme" },
   { value: "4.5K", label: "community stars", note: "Superduper developer brand" },
   { value: "35+", label: "products & tools", note: "across six industries" },
 ];
@@ -1175,6 +1196,10 @@ export const stackGroups = [
     items: ["MongoDB Atlas", "PostgreSQL", "Redis", "Supabase", "Firebase", "SQLite"],
   },
   {
+    title: "Growth engineering",
+    items: ["Event tracking", "Warehouse models", "Attribution", "Experimentation", "Server-side tagging"],
+  },
+  {
     title: "Cloud & Operations",
     items: ["AWS", "Cloudflare", "Docker", "GitHub Actions", "Playwright", "Linux"],
   },
@@ -1194,8 +1219,8 @@ export const growthGroups = [
     items: ["Paid media", "SEO", "Content", "Affiliate", "Referral loops", "CRO"],
   },
   {
-    title: "iGaming",
-    items: ["Sportsbook", "Casino", "FTD", "NGR / GGR", "VIP & loyalty", "Bonus", "RG compliance"],
+    title: "Ecommerce & B2C",
+    items: ["DTC", "Subscription", "Repeat purchase", "AOV / LTV", "Loyalty", "Retention", "Promotions"],
   },
   {
     title: "Automation",
@@ -1272,17 +1297,18 @@ export const stackLayers = [
 
 export const site = {
   name: "Fernando Guerra",
-  role: "Growth operator & AI product builder",
+  role: "Fractional growth & engineering partner",
   email: "fern2gue@gmail.com",
+  phone: "+1 431 830-8938",
+  whatsapp: "https://wa.me/14318308938",
   github: "https://github.com/guerra2fernando",
-  linkedin: "https://linkedin.com/in/fernando2guerra",
-  location: "Tbilisi, GE · New York, US · Brazil, SP",
-  locationShort: "Tbilisi · New York · São Paulo",
-  locationNote: "Always travelling",
+  location: "New York, US",
+  locationShort: "New York",
+  locationNote: "Open to remote",
   origin: "Brazil",
   currentRole: "Open to new projects",
   description:
-    "Growth operator and AI product builder. I build, improve and iterate products that think, then help them grow.",
+    "Fractional growth and engineering partner. I build, improve and iterate B2C products and the systems that make them grow.",
 };
 
 export const navItems = [
@@ -1294,6 +1320,8 @@ export const navItems = [
 export const marqueeItems = [
   "AI systems",
   "Growth loops",
+  "Fractional growth",
+  "Growth engineering",
   "Vector search",
   "Agent orchestration",
   "Product design",
@@ -1302,6 +1330,6 @@ export const marqueeItems = [
   "FastAPI",
   "Next.js",
   "AWS",
-  "iGaming CRM",
-  "Growth strategy",
+  "Lifecycle CRM",
+  "B2C growth",
 ];

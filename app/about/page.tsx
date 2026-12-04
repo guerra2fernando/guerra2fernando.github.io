@@ -3,11 +3,11 @@ import {
   ArrowUpRight,
   BrainCircuit,
   Building2,
-  Dices,
   Github,
   Landmark,
-  Linkedin,
   Mail,
+  MessageCircle,
+  ShoppingBag,
   Sparkles,
   TrendingUp,
 } from "lucide-react";
@@ -29,7 +29,7 @@ import {
 
 const industryIcons = {
   brain: BrainCircuit,
-  dice: Dices,
+  shopping: ShoppingBag,
   landmark: Landmark,
   trending: TrendingUp,
   building: Building2,
@@ -37,17 +37,17 @@ const industryIcons = {
 };
 
 const companies = [
-  "iGaming operator",
   "MongoDB",
+  "Santander",
+  "Exio",
+  "Confidential",
+  "Confidential Ecommerce",
   "Lenxys",
   "Superduper",
   "Bondai",
   "Casafy",
-  "Exio",
   "Guru",
-  "Crypto casino",
   "Trademap",
-  "Santander",
   "Banco BS2",
   "Stormsales",
   "Netshow.me",
@@ -58,7 +58,7 @@ const companies = [
 export const metadata = {
   title: "About",
   description:
-    "Fernando Guerra is a growth operator and AI product builder with 13+ years across growth, AI products, fintech, iGaming, marketplaces and enterprise SaaS.",
+    "Fernando Guerra is a fractional growth and engineering partner with 13+ years across B2C growth, AI products, fintech, ecommerce, marketplaces and enterprise SaaS.",
 };
 
 export default function AboutPage() {
@@ -76,11 +76,12 @@ export default function AboutPage() {
         }
         description={
           <>
-            I am Fernando Guerra, a growth operator and AI product builder who
-            works across the whole path from model to market. For 13+ years I
-            have shipped AI products, growth engines and revenue infrastructure
-            for startups, banks and global platforms. I care about the number
-            that proves it worked, not the deck that describes it.
+            I am Fernando Guerra, a fractional growth and engineering partner
+            who works across the whole path from model to market. For 13+ years
+            I have shipped AI products, growth engines and revenue
+            infrastructure for consumer brands, startups, banks and global
+            platforms. I care about the number that proves it worked, not the
+            deck that describes it.
           </>
         }
         meta={
@@ -88,11 +89,10 @@ export default function AboutPage() {
             <div className="eyebrow text-acid">At a glance</div>
             <div className="mt-5 flex flex-col divide-y divide-white/[0.07]">
               {[
-                ["Based between", "Tbilisi · New York · São Paulo"],
-                ["From", "Brazil"],
-                ["Currently", "Open to new projects"],
-                ["Focus", "Growth · AI products"],
-                ["Mobility", "Always travelling"],
+                ["Based in", "New York, US"],
+                ["Currently", "Fractional growth & engineering"],
+                ["Focus", "Growth · Engineering · AI products"],
+                ["Working", "Open to remote"],
                 ["Languages", "PT · EN · ES · FR"],
               ].map(([label, value]) => (
                 <div key={label} className="flex items-start justify-between gap-5 py-3 first:pt-0 last:pb-0">
@@ -114,13 +114,13 @@ export default function AboutPage() {
                 <Github className="h-3.5 w-3.5" />
               </a>
               <a
-                href={site.linkedin}
+                href={site.whatsapp}
                 target="_blank"
                 rel="noreferrer"
-                aria-label="LinkedIn"
+                aria-label="WhatsApp"
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-bone-muted transition-colors hover:border-acid/40 hover:text-acid"
               >
-                <Linkedin className="h-3.5 w-3.5" />
+                <MessageCircle className="h-3.5 w-3.5" />
               </a>
               <a
                 href={`mailto:${site.email}`}
@@ -192,15 +192,17 @@ export default function AboutPage() {
                 agent orchestrator; OpenOutreach, a Bayesian LinkedIn growth
                 engine; LenManag, an AI website fabric; Xtrac, call intelligence
                 for entire support floors; and LenOS, a workspace where humans and
-                agents share the same rooms.
+                agents share the same rooms. My last named experience was at
+                MongoDB, advising enterprise teams on vector search and retrieval
+                architecture.
               </p>
               <p>
-                Most recently I led growth, CRM and lifecycle for an iGaming
-                operator, owning acquisition, retention, VIP and a 120+ campaign
-                calendar. I am now open to new projects where growth and product
-                meet. The through-line is the same as it has always been:
-                understand the system, find the leverage point, build the thing
-                that moves it.
+                Most recently I led growth, CRM and lifecycle for a consumer
+                commerce brand, owning acquisition, retention, loyalty and a 120+
+                campaign calendar. I am now open to fractional growth and
+                engineering engagements where growth and product meet. The
+                through-line is the same as it has always been: understand the
+                system, find the leverage point, build the thing that moves it.
               </p>
 
               <div className="relative mt-10 overflow-hidden rounded-2xl border border-acid/20 bg-acid/[0.05] p-7 md:p-9">
@@ -216,8 +218,8 @@ export default function AboutPage() {
 
               <div className="flex flex-wrap gap-3 pt-2">
                 <Button asChild variant="outline">
-                  <a href={site.linkedin} target="_blank" rel="noreferrer">
-                    Connect on LinkedIn
+                  <a href={site.whatsapp} target="_blank" rel="noreferrer">
+                    WhatsApp me
                     <ArrowUpRight />
                   </a>
                 </Button>
@@ -466,6 +468,10 @@ export default function AboutPage() {
                 If the problem is hard, I am{" "}
                 <span className="serif-accent text-acid">interested.</span>
               </h2>
+              <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-bone-muted">
+                I take on fractional growth and engineering engagements with
+                founders and teams who need an operator who can also ship.
+              </p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-3">
               <Button asChild>

@@ -176,6 +176,8 @@ function ExperienceItem({ experience }: { experience: (typeof experiences)[numbe
             {experience.company}
           </h3>
           {experience.current ? <Badge variant="live">Current</Badge> : null}
+          {experience.principal ? <Badge variant="acid">Principal</Badge> : null}
+          {experience.exit ? <Badge variant="research">Exit</Badge> : null}
         </div>
         <p className="mt-1 text-[13px] text-acid/80 md:text-sm">{experience.role}</p>
         <p className="mt-4 max-w-3xl text-[14px] leading-relaxed text-bone-muted">
@@ -473,45 +475,22 @@ export function DevelopmentsExplorer() {
             <div>
               <div className="eyebrow text-acid">Past experience</div>
               <h2 className="display mt-4 max-w-2xl text-[clamp(2rem,4.5vw,3.5rem)] text-bone">
-                Sixteen chapters across six industries.
+                Sixteen chapters across consumer, fintech and enterprise.
               </h2>
               <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-bone-muted">
                 Growth, product and AI work from 2012 to today. Filter by the
-                industry you care about, or download the CV that fits the
-                conversation.
+                industry you care about, or download the one-page CV.
               </p>
             </div>
             <div className="flex flex-col gap-2 md:items-end">
-              <div className="flex flex-wrap gap-2">
-                <Button asChild variant="outline" size="sm">
-                  <a href="/cv/fernando-guerra-igaming.pdf" download>
-                    Growth CV (Light)
-                    <ArrowDownToLine />
-                  </a>
-                </Button>
-                <Button asChild variant="outline" size="sm">
-                  <a href="/cv/fernando-guerra-igaming-dark.pdf" download>
-                    Growth CV (Dark)
-                    <ArrowDownToLine />
-                  </a>
-                </Button>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                <Button asChild variant="outline" size="sm">
-                  <a href="/cv/fernando-guerra-ai-engineer.pdf" download>
-                    AI CV (Light)
-                    <ArrowDownToLine />
-                  </a>
-                </Button>
-                <Button asChild variant="outline" size="sm">
-                  <a href="/cv/fernando-guerra-ai-engineer-dark.pdf" download>
-                    AI CV (Dark)
-                    <ArrowDownToLine />
-                  </a>
-                </Button>
-              </div>
+              <Button asChild variant="outline" size="sm">
+                <a href="/cv/fernando-guerra-growth.pdf" download>
+                  Download CV
+                  <ArrowDownToLine />
+                </a>
+              </Button>
               <p className="font-mono text-[9px] uppercase tracking-[0.1em] text-bone-muted/50">
-                Light for print, dark for digital
+                Growth & engineering · one page
               </p>
             </div>
           </div>

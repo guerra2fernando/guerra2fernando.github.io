@@ -16,26 +16,26 @@ import { SectionHeading } from "@/components/section-heading";
 import { StackLayers } from "@/components/stack-layers";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { experiences, homeFeaturedSlugs, projects, site } from "@/lib/data";
+import { homeFeaturedSlugs, principalExperiences, projects, site } from "@/lib/data";
 
 const heroStats = [
   { value: "13+", label: "years in growth" },
   { value: "35+", label: "products & tools" },
-  { value: "+43%", label: "NGR growth" },
+  { value: "+43%", label: "revenue growth" },
   { value: "1M+", label: "organic users" },
 ];
 
 const currentFacts = [
   {
-    label: "Based between",
-    value: "Tbilisi · New York · São Paulo",
-    note: "Always travelling",
+    label: "Based in",
+    value: "New York, US",
+    note: "Open to remote",
     icon: Globe2,
   },
   {
     label: "Currently",
-    value: "Open to new projects",
-    note: "Growth, AI products, operating roles",
+    value: "Fractional growth & engineering",
+    note: "Open to new projects",
     icon: Sparkles,
   },
   {
@@ -76,7 +76,7 @@ export default function HomePage() {
             <div className="pointer-events-auto max-w-[780px]">
               <div className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-bone-muted backdrop-blur">
                 <span className="h-1.5 w-1.5 rounded-full bg-acid animate-pulse-dot" />
-                Open to new projects
+                Fractional growth & engineering
               </div>
 
               <h1 className="display mt-8 max-w-[820px] text-[clamp(2.6rem,4.9vw,5rem)] text-bone">
@@ -89,10 +89,11 @@ export default function HomePage() {
               </h1>
 
               <p className="mt-7 max-w-xl text-[15px] leading-relaxed text-bone-muted md:text-[16px]">
-                Growth operator and AI product builder. For 13+ years I have
+                Fractional growth and engineering partner. For 13+ years I have
                 turned ambiguous ideas into products people use: multi-agent
                 systems, vector search, acquisition loops and the infrastructure
-                underneath. Founder of Lenxys. Currently open to new projects.
+                underneath. Founder of Lenxys. Available for fractional growth
+                and engineering engagements.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -116,7 +117,7 @@ export default function HomePage() {
                   {site.currentRole}
                 </span>
                 <span className="hidden h-3 w-px bg-white/10 sm:block" />
-                <span>Growth-first operator</span>
+                <span>Fractional growth & engineering</span>
                 <span className="hidden h-3 w-px bg-white/10 sm:block" />
                 <span>{site.locationShort}</span>
               </div>
@@ -247,7 +248,7 @@ export default function HomePage() {
               both. That path is why I care about the whole loop: the model, the
               interface, the acquisition channel and the number that proves it
               worked. Today I work at the intersection of growth, product and
-              AI.
+              AI, and take on fractional growth and engineering engagements.
             </p>
             <div className="mt-8">
               <Button asChild variant="outline">
@@ -319,7 +320,7 @@ export default function HomePage() {
               <span className="serif-accent text-acid">$20M programmes.</span>
             </h2>
             <p className="mt-6 max-w-md text-[15px] leading-relaxed text-bone-muted">
-              Sixteen chapters across iGaming, fintech, marketplaces, enterprise
+              Sixteen chapters across consumer, fintech, marketplaces, enterprise
               SaaS and creative production. The short version is below; the full
               timeline lives with the work.
             </p>
@@ -337,7 +338,7 @@ export default function HomePage() {
           </Reveal>
 
           <div className="flex flex-col">
-            {experiences.slice(0, 6).map((experience, index) => (
+            {principalExperiences.map((experience, index) => (
               <Reveal key={`${experience.company}-${experience.role}`} delay={index * 50}>
                 <Link
                   href="/developments#experience"
@@ -353,6 +354,12 @@ export default function HomePage() {
                       </span>
                       {experience.current ? (
                         <Badge variant="live">Current</Badge>
+                      ) : null}
+                      {experience.principal ? (
+                        <Badge variant="acid">Principal</Badge>
+                      ) : null}
+                      {experience.exit ? (
+                        <Badge variant="research">Exit</Badge>
                       ) : null}
                     </span>
                     <span className="mt-1 block text-[13px] text-bone-muted">

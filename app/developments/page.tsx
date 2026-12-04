@@ -68,7 +68,7 @@ export default function DevelopmentsPage() {
             </a>
           </Button>
           <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-bone-muted/40">
-            Updated November 2026
+            Updated December 2026
           </span>
         </div>
       </PageHero>

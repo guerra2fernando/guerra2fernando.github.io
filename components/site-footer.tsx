@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUp, ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Github, Mail, MessageCircle } from "lucide-react";
 
 import { navItems, site } from "@/lib/data";
 
@@ -24,8 +24,9 @@ export function SiteFooter() {
           </div>
           <div className="lg:pb-2">
             <p className="max-w-sm text-[15px] leading-relaxed text-bone-muted">
-              I partner with founders and teams on growth systems, AI products
-              and the infrastructure that connects them. Tell me what is stuck.
+              I partner with founders and teams as a fractional growth and
+              engineering lead on growth systems, AI products and the
+              infrastructure that connects them. Tell me what is stuck.
             </p>
             <a
               href={`mailto:${site.email}`}
@@ -53,8 +54,8 @@ export function SiteFooter() {
               </div>
             </div>
             <p className="max-w-sm text-[13px] leading-relaxed text-bone-muted">
-              Built between Tbilisi, New York and São Paulo with Next.js, Tailwind
-              CSS and Three.js. The work is real; the coffee is Georgian.
+              Built in New York with Next.js, Tailwind CSS and Three.js. The
+              work is real; the coffee is local.
             </p>
           </div>
 
@@ -86,12 +87,12 @@ export function SiteFooter() {
                 <Github className="h-3.5 w-3.5" /> GitHub
               </a>
               <a
-                href={site.linkedin}
+                href={site.whatsapp}
                 target="_blank"
                 rel="noreferrer"
                 className="flex items-center gap-2 text-[13px] text-bone-muted transition-colors hover:text-acid"
               >
-                <Linkedin className="h-3.5 w-3.5" /> LinkedIn
+                <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
               </a>
               <a
                 href={`mailto:${site.email}`}
@@ -105,6 +106,14 @@ export function SiteFooter() {
                 Location
               </span>
               <span className="text-[13px] text-bone-muted">{site.location}</span>
+              <a
+                href={site.whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[13px] text-bone-muted transition-colors hover:text-acid"
+              >
+                WhatsApp {site.phone}
+              </a>
               <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-bone-muted/60">
                 {site.locationNote}
               </span>

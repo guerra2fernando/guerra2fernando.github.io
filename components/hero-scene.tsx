@@ -647,7 +647,7 @@ export function HeroScene({ className }: { className?: string }) {
         <div className="absolute bottom-[15%] left-[2%]">
           <div className="h-14 w-px bg-gradient-to-b from-acid/60 to-transparent" />
           <p className="mt-3 font-mono text-[9px] uppercase tracking-[0.18em] text-bone-muted/50">
-            AI / growth / product
+            growth / engineering / AI
           </p>
         </div>
 
