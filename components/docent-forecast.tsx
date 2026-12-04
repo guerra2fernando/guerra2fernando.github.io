@@ -130,6 +130,7 @@ function Slider({
   step,
   prefix,
   suffix,
+  hint,
   onChange,
 }: {
   label: string;
@@ -139,6 +140,7 @@ function Slider({
   step: number;
   prefix?: string;
   suffix?: string;
+  hint?: string;
   onChange: (value: number) => void;
 }) {
   return (
@@ -161,6 +163,11 @@ function Slider({
         onChange={(event) => onChange(Number(event.target.value))}
         className="mt-2 h-1 w-full cursor-pointer accent-acid"
       />
+      {hint ? (
+        <p className="mt-1.5 font-mono text-[8px] uppercase tracking-[0.04em] text-bone-muted/50">
+          {hint}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -242,7 +249,7 @@ function ChartTooltip({ active, payload, label }: any) {
         >
           <span style={{ color: entry.color }}>{entry.name}</span>
           <span className="text-bone">
-            {entry.dataKey === "mrr"
+            {entry.dataKey === "mrr" || entry.dataKey === "mediaCum"
               ? `$${Number(entry.value).toLocaleString()}`
               : Number(entry.value).toLocaleString()}
           </span>
@@ -322,6 +329,9 @@ export function DocentForecast() {
       month: `M${index + 1}`,
       paying: Math.round(value),
       mrr: Math.round(mrr[index]),
+      mediaCum: Math.round(
+        media.slice(0, index + 1).reduce((total, item) => total + item, 0),
+      ),
     }));
 
     const milestones = [5, 11, 17, 23].map((index) => ({
@@ -516,12 +526,13 @@ export function DocentForecast() {
               }}
             />
             <Slider
-              label="Paid share of adds"
+              label="Paid acquisition share"
               value={paidShare}
               min={0}
               max={100}
               step={5}
               suffix="%"
+              hint="Changes media spend and runway, not the paying curve"
               onChange={(value) => {
                 setPaidShare(value);
                 touch();
@@ -555,9 +566,10 @@ export function DocentForecast() {
         <div className="rounded-2xl border border-white/[0.08] bg-card p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <div className="eyebrow text-acid">24-month projection</div>
-            <div className="flex gap-4 font-mono text-[8px] uppercase tracking-[0.08em]">
+            <div className="flex flex-wrap gap-4 font-mono text-[8px] uppercase tracking-[0.08em]">
               <span className="text-acid">● Paying</span>
               <span className="text-mint">● MRR</span>
+              <span className="text-ember">● Media (cum.)</span>
             </div>
           </div>
 
@@ -616,6 +628,15 @@ export function DocentForecast() {
                   strokeWidth={1.5}
                   dot={false}
                   name="MRR"
+                />
+                <Line
+                  yAxisId="right"
+                  type="monotone"
+                  dataKey="mediaCum"
+                  stroke="#ff7a45"
+                  strokeWidth={1.5}
+                  dot={false}
+                  name="Cumulative media"
                 />
               </ComposedChart>
             </ResponsiveContainer>
@@ -749,8 +770,10 @@ export function DocentForecast() {
       </div>
 
       <p className="mt-6 max-w-3xl font-mono text-[8px] leading-relaxed tracking-[0.06em] text-bone-muted/60">
-        This is a model, not a promise. The base case is 5,000 paying in 24 months.
-        The Growth Room explains why that is the base, not the goal.
+        This is an example, not the forecast. The real version should be built from
+        Docent&apos;s actual numbers, goals, and KPIs — and then used as the north star
+        for growth: which levers to pull, which channels to fund, and what has to be
+        true at each milestone. We rebuild it in Forecast in week one.
       </p>
     </div>
   );
