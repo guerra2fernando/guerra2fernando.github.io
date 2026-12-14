@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /docent/
+
+Sitemap: https://guerra2fernando.github.io/sitemap.xml
